@@ -191,6 +191,7 @@
   .level-badge.mid{background:#F3EDE1;color:#8A6238;border-color:#E3D2B5}
   .level-badge.high{background:#F6E9E2;color:#9A5334;border-color:#E7C9B9}
   .type-name{font-family:var(--head-font);font-size:clamp(29px,8.2vw,40px);font-weight:800;letter-spacing:-0.045em;line-height:1.26;margin:14px 0 0}
+  .type-name.long{font-size:clamp(21px,5.6vw,30px);letter-spacing:-0.03em;line-height:1.42;max-width:26ch}
   .type-tagline{color:var(--sage-d);font-size:clamp(14.5px,3.8vw,16.5px);font-weight:600;line-height:1.6;margin-top:8px;max-width:34ch}
   .score-block{margin-top:24px;padding-top:20px;border-top:1px dashed var(--line-2)}
   .score-line{display:flex;align-items:flex-end;gap:8px}
@@ -254,25 +255,6 @@
   .tips .idx{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--sage);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
   .tips .tt{display:block;font-size:14.3px;font-weight:800;letter-spacing:-0.02em}
   .tips .td{display:block;font-size:13px;color:var(--ink-2);line-height:1.68;margin-top:4px}
-
-  .wellness-grid{display:grid;gap:12px;margin-top:16px}
-  @media (min-width:680px){.wellness-grid{grid-template-columns:1fr 1fr}}
-  .well{display:flex;gap:12px;padding:14px;border-radius:14px;background:var(--card-2);border:1px solid var(--line)}
-  .well .tag{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--sage-d);background:var(--sage-t);border:1px solid rgba(76,107,87,.16);border-radius:7px;padding:4px 7px;height:fit-content;margin-top:2px}
-  .well .tt{display:block;font-size:13.5px;font-weight:800;letter-spacing:-0.02em}
-  .well .td{display:block;font-size:12.6px;color:var(--muted);line-height:1.62;margin-top:3px}
-
-  .supp-head{display:flex;align-items:center;gap:10px;margin-top:26px}
-  .supp-head .ln{flex:1;height:1px;background:var(--line)}
-  .supp-head span{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-  .supp-grid{display:grid;gap:10px;margin-top:14px}
-  @media (min-width:680px){.supp-grid{grid-template-columns:1fr 1fr}}
-  .supp{padding:13px 14px;border-radius:13px;background:#FCFAF4;border:1px solid var(--line)}
-  .supp .nm{display:flex;align-items:baseline;gap:7px;font-size:13.2px;font-weight:800}
-  .supp .nm em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
-  .supp .td{display:block;font-size:12.2px;color:var(--muted);line-height:1.6;margin-top:3px}
-  .supp-note{margin-top:14px;padding:13px 15px;border-radius:13px;border:1px solid #E3D2B5;background:#FBF6EC;font-size:12px;line-height:1.65;color:#6E5A3E}
-  .supp-note b{font-weight:800}
 
   .help{border-radius:22px;border:1px solid rgba(76,107,87,.22);background:linear-gradient(180deg,#F0F4EE,#EAF0E8);padding:clamp(20px,4.4vw,26px)}
   .help h2{font-size:16.5px;font-weight:800;letter-spacing:-0.03em}
@@ -463,29 +445,8 @@
         <div class="card interpret">
           <p class="card-title">전문의 시선</p>
           <h2 id="interpret-title">이 유형은</h2>
-          <p id="interpret-desc"></p>
+          <div id="interpret-desc"></div>
           <ol class="tips" id="tips"></ol>
-        </div>
-
-        <div class="card">
-          <p class="card-title">생활 속 웰니스</p>
-          <h2>오늘부터 조금씩 조절해 볼 것</h2>
-          <div class="wellness-grid">
-            <div class="well"><span class="tag">수면</span><span><span class="tt">기상 시간을 먼저 고정하기</span><span class="td">잠드는 시간보다 일어나는 시간을 일정하게. 취침 1시간 전에는 화면과 업무 알림을 멀리해 보세요.</span></span></div>
-            <div class="well"><span class="tag">호흡</span><span><span class="tt">느린 호흡 5분</span><span class="td">들이쉬기 4초·내쉬기 6초를 5분간. 몸의 긴장이 먼저 내려가면 생각의 속도도 함께 느려집니다.</span></span></div>
-            <div class="well"><span class="tag">습관</span><span><span class="tt">카페인과 음주 조절</span><span class="td">오후 늦은 카페인은 잠을 얕게 만들고, 음주는 수면의 질을 떨어뜨려 다음 날 불안을 키웁니다.</span></span></div>
-            <div class="well"><span class="tag">연결</span><span><span class="tt">하루 한 번, 목소리로</span><span class="td">짧아도 좋습니다. 화면 너머가 아닌 목소리나 얼굴로 나누는 대화가 외로움을 줄이는 데 도움이 됩니다.</span></span></div>
-          </div>
-
-          <div class="supp-head"><span>비의료 웰니스 성분 참고</span><span class="ln" aria-hidden="true"></span></div>
-          <p class="tiny-note" style="text-align:left;margin-top:8px">일반적으로 논의되는 성분과 생활 정보입니다. 치료 효과를 뜻하지 않습니다.</p>
-          <div class="supp-grid">
-            <div class="supp"><p class="nm">마그네슘 <em>Magnesium</em></p><p class="td">긴장 완화와 수면 위생 관련해 흔히 언급되는 미네랄. 복용 중인 약에 따라 상호작용이 있을 수 있습니다.</p></div>
-            <div class="supp"><p class="nm">L-테아닌 <em>L-Theanine</em></p><p class="td">각성도를 크게 올리지 않으면서 긴장을 낮추는 쪽으로 연구된 아미노산. 효과는 개인차가 큽니다.</p></div>
-            <div class="supp"><p class="nm">오메가-3 <em>Omega-3</em></p><p class="td">식사로 챙기는 지방산. 기분과 관련한 연구가 있으나 결과는 일관되지 않습니다.</p></div>
-            <div class="supp"><p class="nm">비타민 D <em>Vitamin D</em></p><p class="td">햇빛 노출과 함께 언급되는 비타민. 결핍 여부는 검사로 확인하는 것이 정확합니다.</p></div>
-          </div>
-          <div class="supp-note"><b>중요 ·</b> 위 내용은 일반적인 웰니스 참고 정보로, 질환의 치료·처방·예방 목적이 아닙니다. 영양제가 불안·우울 증상을 치료한다고 볼 근거는 충분하지 않으며, 복용 전 반드시 의사·약사와 상담하고 현재 복용 중인 약과의 상호작용을 확인하세요.</div>
         </div>
 
         <div class="help">
@@ -521,7 +482,6 @@
   <footer class="site-foot">
     <div class="foot-rule" aria-hidden="true"></div>
     <p>본 페이지는 의학적 진단·치료를 대신하지 않는 <b>참고용 마음 건강 자가점검</b>입니다. 어떤 진단이나 처방도 제공하지 않으며, 결과는 전문가 상담을 대체할 수 없습니다.</p>
-    <p>영양제·웰니스 정보는 일반적인 생활 참고용으로, 치료·처방·예방 목적이 아닙니다. 복용 전 의사·약사와 상담하세요.</p>
     <p class="copy">© 2026 옆집의사 홍씨, 정신건강의학과 전문의 홍석주. All rights reserved.</p>
   </footer>
 </div>
@@ -566,38 +526,38 @@
   var TYPES = {
     stable: {
       name: "안정형",
-      tagline: "지금의 변화를 비교적 담담하게 받아들이고 있어요.",
-      desc: "AI 변화에 대한 자극은 분명히 오고 있지만, 아직 일상의 리듬을 흔들 정도는 아닙니다. 불안이 올라오는 지점을 스스로 알아차리고 있고, 필요한 만큼만 정보를 받아들이는 힘이 있는 상태입니다. 지금의 균형을 유지하는 것 자체가 가장 좋은 대처입니다.",
+      tagline: "AI 시대의 변화가 아직 일상의 리듬을 흔들 만큼은 아니에요.",
+      desc: "AI 뉴스에 대한 자극은 분명히 오고 있지만, 잠을 자도 피로가 안 풀리거나 쉬어도 쉰 것 같지 않은 상태까지는 가지 않은 것으로 보입니다. 일자리가 사라질지 모른다는 상상, 뒤처진다는 조바심, 사람보다 AI를 먼저 여는 습관이 지금의 생활을 흔들고 있지는 않다는 뜻입니다. 불안이 올라오는 지점을 스스로 알아차리고, 필요한 만큼만 정보를 받아들이는 힘이 있는 상태이니, 이 균형을 유지하는 것 자체가 가장 좋은 대처입니다.",
       tips: [
         { t: "정보 소비에 시간표를 두기", d: "AI 소식은 하루 한 번, 정해진 15분에만 봅니다. 언제든 볼 수 있다는 사실만으로도 확인 욕구는 줄어듭니다." },
-        { t: "주 1회, 세 줄 기록", d: "이번 주에 AI 때문에 마음이 움직인 순간을 세 줄로 적어보세요. 막연한 불안은 글로 옮기면 다룰 수 있는 크기가 됩니다." },
-        { t: "먼저 물어보기", d: "동료나 후배가 어떻게 적응하는지 물어보세요. ‘나만 뒤처졌다’는 느낌은 대개 실제보다 큽니다." }
+        { t: "내 일의 경계를 한 줄로", d: "내가 하는 일 중 AI가 대신하기 어려운 부분(판단·맥락·관계)을 한 줄로 적어 보세요. 뒤처진다는 느낌은 대개 실제보다 큽니다." },
+        { t: "회복을 일정에 먼저 넣기", d: "15분 걷기, 사람과의 대화 한 번처럼 취소되지 않는 약속으로 잡아 두세요. 비워 두는 방식은 대개 다른 일로 채워집니다." }
       ]
     },
     overload: {
       name: "기술 피로형",
-      tagline: "따라가야 한다는 압박이 쉬는 시간까지 밀고 들어오고 있어요.",
-      desc: "새로운 것을 계속 따라가야 한다는 부담이 가장 크게 나타났습니다. 문제는 정보의 양보다, 정보에서 떨어져 있을 때 드는 불안입니다. 이 상태가 길어지면 집중력과 수면이 먼저 흔들리므로, ‘덜 배워도 된다’는 경험을 일부러 만들어 보는 것이 도움이 됩니다.",
+      tagline: "따라가야 한다는 압박이 쉬는 시간까지 밀고 들어왔어요.",
+      desc: "AI에서 소외될지 모른다는 두려움, FOMO가 가장 크게 나타났습니다. 다른 사람은 AI로 발표자료를 뚝딱 만든다는데 나는 뭐가 있는지도 모르겠고, 회사는 AI로 생산성을 높이라 재촉합니다. 문제는 정보의 양보다 정보에서 떨어져 있을 때 드는 불안입니다. 밤마다 강의를 찾아 결제하고, 쉬는 날에도 ‘뭔가 해야 한다’는 생각이 떠나지 않는다면 회복이 밀려 있는 상태입니다. 비교 창구를 닫고 지금 필요한 부분만 취하는 연습이 먼저입니다.",
       tips: [
         { t: "‘따라잡기 목록’을 ‘버릴 목록’으로", d: "지금 하는 일에 실제로 쓰는 도구 두 개만 남기고, 나머지는 3개월 뒤에 다시 봅니다. 목록을 줄이는 것도 실력입니다." },
-        { t: "쉬는 시간에는 정보를 끊기", d: "점심시간과 취침 1시간 전에는 알림을 끄고 화면을 멀리하세요. 뇌는 비어 있는 시간에 배운 것을 정리합니다." },
-        { t: "일주일 멈춰보는 실험", d: "새 툴 학습을 일주일 미뤄보고, 생긴 여유가 업무 결과에 어떤 영향을 주는지 직접 확인해 보세요. 대부분 예상보다 손해가 적습니다." }
+        { t: "비교 창구부터 닫기 — JOMO", d: "하루 종일 울리는 AI 뉴스와 강의 알림을 끄고, 이미 가진 능력과 지금 해야 할 일에 집중하세요. “저건 지금 내 삶에 꼭 필요 없으니까 패스하고, 나는 오늘 밤 푹 쉬고 내 일 할래”처럼 주도권을 내가 쥐고 내려놓는 데서 오는 편안함, 그게 JOMO(의도적으로 놓치는 여유)입니다." },
+        { t: "쉬는 시간에는 정보를 끊기", d: "점심시간과 취침 1시간 전에는 알림을 끄고 화면을 멀리하세요. 뇌는 비어 있는 시간에 배운 것을 정리합니다." }
       ]
     },
     career: {
       name: "커리어 초조형",
-      tagline: "일의 미래에 대한 불확실성이 초조로 번지고 있어요.",
-      desc: "내 일자리와 역할이 어떻게 바뀔지에 대한 걱정이 가장 큰 영역입니다. 이 불안은 의지가 약해서 생기는 것이 아니라, 통제하기 어려운 변화를 마주할 때 자연스럽게 나타나는 반응입니다. 불안을 ‘막연한 위협’에서 ‘확인할 수 있는 목록’으로 바꾸는 것이 핵심입니다.",
+      tagline: "일자리가 사라질지 모른다는 두려움이 가장 크게 올라와 있어요.",
+      desc: "내 일자리와 역할이 어떻게 바뀔지에 대한 초조가 가장 큰 영역입니다. 아직 잃지 않았는데 미리 슬퍼하는 상태, 예기적 애도에 가깝습니다. AI 뉴스를 볼 때 가슴이 철렁하는 건 나약해서가 아니라 상실을 미리 겪고 있어서입니다. 이 불안은 의지가 약해서 생기는 것이 아니라 통제하기 어려운 변화를 마주할 때 자연스럽게 나타나는 반응이므로, 막연한 위협을 확인할 수 있는 목록으로 바꾸는 것이 핵심입니다.",
       tips: [
-        { t: "업무를 두 칸으로 나눠보기", d: "내 업무를 ‘AI가 잘하는 것’과 ‘사람이 더 잘하는 것’으로 나눠 적습니다. 판단·설명·관계·책임은 여전히 사람의 몫에 가깝습니다." },
-        { t: "‘대체’보다 ‘재배치’", d: "AI가 줄여준 시간을 무엇으로 옮길지 한 가지만 정해보세요. 상담, 회의 준비, 기록 정리처럼 관계와 판단이 필요한 일이 좋습니다." },
-        { t: "3개월 단위 작은 실험", d: "새 도구 하나를 골라 업무에 붙여보고 결과를 기록하세요. 통제감은 ‘해보고 확인했다’는 경험에서 돌아옵니다." }
+        { t: "업무를 항목으로 나눠 적기", d: "내 일을 통째로 보지 말고 구체적인 업무 항목으로 나눠 적습니다. AI에게 넘길 수 있는 부분과 내가 맡아야 할 부분이 눈에 보이기 시작합니다." },
+        { t: "‘대체’보다 ‘재배치’", d: "AI가 줄여준 시간을 무엇으로 옮길지 한 가지만 정해 보세요. 실제로 써 보면 AI가 알아서 다 끝내 주는 게 아니라, 사람과 조율할 일이 여전히 많다는 걸 알게 됩니다." },
+        { t: "3개월 단위 작은 실험", d: "새 도구 하나를 골라 업무에 붙여 보고 결과를 기록하세요. 통제감은 ‘해 보고 확인했다’는 경험에서 돌아옵니다." }
       ]
     },
     robot: {
       name: "기술 위협·압도형",
       tagline: "기술이 사람을 넘어설 것 같은 위협감이 가장 크게 올라와 있어요.",
-      desc: "로봇과 AI가 사람을 앞지르고 통제를 벗어날 수 있다는 두려움이 가장 크게 나타났습니다. 이 두려움은 대개 ‘내가 무엇을 할 수 있는가’보다 ‘나는 얼마나 작은가’에 초점이 갈 때 커집니다. 자극적인 시연 영상과 전망 기사가 이 느낌을 키우기 쉽고, 위협감이 클수록 판단이 굳고 피하는 쪽으로 움직이게 됩니다. 두려움의 대상을 막연한 ‘기술’이 아니라 확인할 수 있는 문장으로 좁히는 것이 출발점입니다.",
+      desc: "휴머노이드 로봇과 AI에 대한 두려움이 가장 크게 나타났습니다. 넘어져도 아프지 않고 두려움이나 망설임 없이 움직이는 존재를 보면, 지구상에 인간보다 뛰어난 무언가가 등장했다는 사실만으로 한없이 작아지는 기분이 듭니다. 이 압도감은 ‘내가 무엇을 할 수 있는가’보다 ‘나는 얼마나 작은가’에 초점이 갈 때 커지고, 자극적인 시연 영상이 이를 키웁니다. 위협감이 클수록 판단이 굳고 피하는 쪽으로 움직이게 되므로, 두려움의 대상을 막연한 ‘기술’이 아니라 확인할 수 있는 문장으로 좁히는 것이 출발점입니다.",
       tips: [
         { t: "무서운 것을 한 문장으로 쪼개기", d: "‘로봇이 무섭다’를 ‘내 일을 대신할까 봐’, ‘통제가 안 될까 봐’, ‘내가 쓸모없어 보일까 봐’처럼 나눠 적어보세요. 대상이 구체해지면 확인할 수 있는 질문으로 바뀝니다." },
         { t: "영상 대신 직접 써보기", d: "시연 영상과 전망 기사는 위협을 키우는 쪽으로 편집됩니다. 관심 가는 도구 하나를 직접 써보고, 내 일상에서 실제로 무엇이 달라졌는지 확인해 보세요." },
@@ -606,12 +566,22 @@
     },
     isolation: {
       name: "고립·번아웃 주의형",
-      tagline: "혼자 감당하는 시간이 길어지며 마음의 에너지가 소진되고 있어요.",
-      desc: "사람에게 말하기보다 AI에게 먼저 말하게 된 변화가 가장 크게 나타났습니다. AI와의 대화는 즉시성과 안전함이 있지만, 관계에서 오는 ‘나를 알아봐 주는 느낌’을 대신하지는 못합니다. 외로움이 길어지면 수면·식욕·의욕이 함께 내려가기 쉬우니, 회복의 초점은 관계의 온도를 되돌리는 데 두는 것이 좋습니다.",
+      tagline: "사람보다 AI에게 먼저 마음을 여는 시간이 길어지고 있어요.",
+      desc: "힘든 일이 생겼을 때 사람보다 AI를 먼저 여는 변화가 가장 크게 나타났습니다. 연락하고 약속을 잡고 상대의 상황을 고려하는 대신, 언제든 어떤 말도 할 수 있는 AI가 편한 건 자연스러운 일입니다. 다만 AI는 반응하지만 반영하지는 않습니다. 대화를 닫고 나면 더 외롭고, 정말 힘들 때 손을 내밀 사람이 떠오르지 않는 감각 자체가 큰 불안으로 돌아옵니다. 회복의 초점은 관계의 온도를 되돌리는 데 두는 것이 좋습니다.",
       tips: [
         { t: "AI는 정리, 결정은 사람에게", d: "AI로 생각을 정리하는 건 좋은 습관입니다. 다만 중요한 결정은 믿을 수 있는 한 사람에게 한 번 더 말해보세요. 말하는 과정에서 답이 정리되는 경우가 많습니다." },
-        { t: "주 1회, 얼굴 보는 대화를 일정에 넣기", d: "30분이면 충분합니다. 관계는 횟수보다 ‘다음에도 있을 것’이라는 예측 가능성에서 힘을 얻습니다." },
+        { t: "주 1회, 얼굴 보는 대화를 일정에 넣기", d: "30분이면 충분합니다. 연락할 사람이 떠오르지 않는다면 예전에 편했던 사람에게 짧은 안부부터 보내 보세요. 관계는 횟수보다 ‘다음에도 있을 것’이라는 예측 가능성에서 힘을 얻습니다." },
         { t: "버틴 기간이 길었다면 상담 검토", d: "수면·식욕·집중·무기력이 2주 이상 이어졌다면, 이 자가점검이 담지 못한 부분을 전문가와 함께 보는 것이 좋습니다." }
+      ]
+    },
+    complex: {
+      name: "복합 불안·소진형",
+      tagline: "네 영역에서 동시에 압박이 올라와, 마음의 에너지가 전반적으로 지쳐 있어요.",
+      desc: "특정 한 영역이 아니라 네 영역이 고르게 높게 나타났습니다. 일자리가 사라질지 모른다는 미리 하는 슬픔, 뒤처진다는 조바심, 기술 앞에서 한없이 작아지는 압도감, 사람보다 AI를 먼저 여는 변화가 동시에 올라온 상태입니다. 뇌는 새것을 배울 때마다 에너지를 쓰는데, 익숙해지기 전에 다음 변화가 밀려오면 회복에 쓸 에너지가 계속 학습으로 끌려갑니다. 그래서 잠을 자도 피로가 안 풀리고, 한 곳을 고쳐도 나아지는 느낌이 들지 않습니다. 이럴 때는 원인을 하나로 좁히기보다, 지금 소모가 가장 큰 자리부터 조금씩 줄여 나가는 편이 회복에 가깝습니다.",
+      tips: [
+        { t: "한 번에 하나만 줄이기", d: "네 영역을 동시에 고치려 하면 어느 것도 줄지 않습니다. 이번 주에 가장 자주 올라온 장면 하나만 골라, 그 장면에서만 정보를 끊거나 사람에게 말해 보세요." },
+        { t: "회복 시간을 일정에 먼저 넣기", d: "15분 걷기, 사람과의 대화 한 번을 취소되지 않는 약속으로 잡아 두세요. ‘남으면 하기’로 둔 회복은 대개 다른 일로 채워집니다." },
+        { t: "지친 상태를 혼자 판정하지 않기", d: "여러 영역이 함께 올라온 상태가 2주 이상 이어지거나 수면·집중·기분이 흔들린다면, 이 점검이 담지 못한 부분을 전문가와 함께 보는 것이 좋습니다." }
       ]
     }
   };
@@ -755,20 +725,24 @@
     var raw = [0, 0, 0, 0];
     QUESTIONS.forEach(function (q, i) { raw[q.a] += (answers[i] || 0); });
     var total = raw[0] + raw[1] + raw[2] + raw[3];
-    return { raw: raw, total: total, key: judge(raw, total), level: levelOf(total) };
+    var j = judge(raw, total);
+    return { raw: raw, total: total, key: j.key, tops: j.tops || [], level: levelOf(total) };
   }
 
-  /* 판정 순서: 안정 → 네 축 고르게 높음 → 최고 축
-     동점 우선순위: ④ 관계 고립 → ③ 로봇·AI → ② 정보 과부하 → ① 커리어 */
+  /* 판정 순서
+     1) total <= 11                       -> stable (안정형)
+     2) total >= 24 이고 (최댓값-최솟값) <= 2  -> complex (복합 불안·소진형)
+     3) 최고점 축이 2개 이상(동점)          -> tie (두·세 영역이 함께 높음, 한 축으로 단정하지 않음)
+     4) 최고점 축이 1개                    -> 그 축의 유형 (④→③→②→① 우선순위) */
   function judge(raw, total) {
-    if (total <= 11) return "stable";
+    if (total <= 11) return { key: "stable" };
     var max = Math.max.apply(null, raw);
     var min = Math.min.apply(null, raw);
-    if (total >= 24 && (max - min) <= 2) return "isolation";
-    if (max === raw[3]) return "isolation";
-    if (max === raw[2]) return "robot";
-    if (max === raw[1]) return "overload";
-    return "career";
+    if (total >= 24 && (max - min) <= 2) return { key: "complex" };
+    var tops = [];
+    raw.forEach(function (v, i) { if (v === max) tops.push(i); });
+    if (tops.length >= 2) return { key: "tie", tops: tops };
+    return { key: AXES[tops[0]].id };
   }
 
   function levelOf(total) {
@@ -834,6 +808,52 @@
     return s;
   }
 
+  /* 동점(두 영역 이상이 함께 가장 높음)일 때 영역별 안내 문단 */
+  var AXIS_TIE = {
+    career: "일자리가 사라질지 모른다는 두려움이 함께 올라와 있습니다. 아직 잃지 않았는데 미리 슬퍼하는 상태, 예기적 애도에 가깝습니다. 나약해서가 아니라 상실을 미리 겪고 있는 것이라, 내 일을 통째로 보지 말고 업무 항목으로 나눠 보는 것부터 시작하면 좋습니다.",
+    overload: "AI에서 소외될지 모른다는 조바심이 함께 올라와 있습니다. 다른 사람은 AI로 뚝딱 만든다는데 나만 모르는 것 같고, 쉬어도 쉰 것 같지 않은 느낌이 남습니다. 정보의 양보다 정보에서 떨어져 있을 때 드는 불안이 문제인 경우가 많습니다.",
+    robot: "휴머노이드 로봇과 AI에 대한 위협감이 함께 올라와 있습니다. 넘어져도 아프지 않은 존재를 보며 한없이 작아지는 기분은, ‘내가 무엇을 할 수 있는가’보다 ‘나는 얼마나 작은가’에 초점이 갈 때 커집니다.",
+    isolation: "사람보다 AI에게 먼저 마음을 여는 변화가 함께 나타났습니다. AI는 언제든 어떤 말도 받아 주지만 반영하지는 않아서, 대화를 닫고 나면 더 외롭습니다. 정말 힘들 때 손을 내밀 사람이 떠오르지 않는 감각이 함께 올라온 상태입니다."
+  };
+
+  /* 동점 결과는 그때그때 조립한다 — 제목·태그라인·설명·팁·카드 문구 */
+  function makeTie(r) {
+    var tops = (r.tops || []).slice().sort(function (a, b) { return a - b; });
+    var isThree = tops.length >= 3;
+    var names = tops.map(function (i) { return AXES[i].short; });
+    var scored = tops.map(function (i) { return "‘" + AXES[i].short + "(" + r.raw[i] + "/9)’"; });
+    var countWord = isThree ? "세 영역" : "두 영역";
+    var linking = isThree ? " 세 영역이" : " " + countWord + "이";
+
+    var intro = isThree
+      ? "세 영역이 같은 점수로 나란히 가장 높게 나타났습니다. AI 불안은 대개 한 가지가 아니라 겹쳐서 옵니다 — 일자리가 사라질지 모른다는 두려움, 뒤처진다는 조바심, 기술 앞에서 작아지는 느낌이 함께 몰려오는 식입니다. 어느 하나로 단정하면 나머지가 가려지므로, 여러 압박이 겹친 상태로 읽는 편이 실제에 가깝습니다."
+      : "서로 다른 두 영역이 같은 점수로 나란히 가장 높게 나타났습니다. AI 불안은 대개 한 가지가 아니라 겹쳐서 옵니다 — 일자리에 대한 두려움과 뒤처진다는 조바심이 함께 몰려오는 식입니다. 한쪽만 원인으로 좁히면 다른 쪽이 가려지므로, 두 영역이 함께 올라온 상태로 읽는 편이 실제에 가깝습니다.";
+    var closing = "이번 주에는 " + countWord + "에 함께 걸리는 습관 하나만 골라 바꿔 보세요. 2주 이상 이어지거나 일·수면에 지장이 생긴다면 전문가와 함께 살펴보는 것이 좋습니다.";
+
+    var paras = [intro];
+    tops.forEach(function (i) { paras.push(AXIS_TIE[AXES[i].id]); });
+    paras.push(closing);
+
+    var tips = tops.map(function (i) { return TYPES[AXES[i].id].tips[0]; });
+    tips.push({
+      t: "2주 이상 이어지면 상담 검토",
+      d: "여러 영역이 함께 올라온 상태가 2주 넘게 이어지거나 수면·집중·식욕이 흔들린다면, 이 점검이 담지 못한 부분을 전문가와 함께 보는 것이 좋습니다."
+    });
+
+    return {
+      name: names.join(" · ") + linking + " 함께 높게 나타났어요",
+      tagline: scored.join(isThree ? " · " : "와 ") + " — " + countWord + "이 같은 점수로 나란히 가장 높게 나타났어요. 한 가지 원인으로 좁히지 말고, " + countWord + "이 겹친 상태로 읽어 보세요.",
+      head: countWord + "이 함께 높게 나타났어요",
+      desc: paras.join("\n\n"),
+      tips: tips,
+      cardLines: tops.map(function (i) { return AXES[i].short + " — " + TYPES[AXES[i].id].tips[0].t; })
+    };
+  }
+
+  function typeOf(r) {
+    return r.key === "tie" ? makeTie(r) : TYPES[r.key];
+  }
+
   /* ---------------- result ---------------- */
   function finish() {
     var r = compute();
@@ -844,7 +864,9 @@
   }
 
   function renderResult(r) {
-    var type = TYPES[r.key];
+    var type = typeOf(r);
+    var isTie = r.key === "tie";
+    var tops = r.tops || [];
     var now = new Date();
     $("result-date").textContent = "자가점검 결과 · " + now.getFullYear() + "." +
       String(now.getMonth() + 1).padStart(2, "0") + "." + String(now.getDate()).padStart(2, "0");
@@ -853,7 +875,9 @@
     badge.textContent = r.level.label;
     badge.className = "level-badge" + (r.level.key === "mid" ? " mid" : r.level.key === "high" ? " high" : "");
 
-    $("type-name").textContent = type.name;
+    var tn = $("type-name");
+    tn.textContent = type.name;
+    tn.className = "type-name" + (type.name.length > 18 ? " long" : "");
     $("type-tagline").textContent = type.tagline;
     $("total-score").textContent = String(r.total);
     $("score-label").textContent = r.total <= 11 ? "낮은 편" : r.total <= 23 ? "중간 정도" : "높은 편";
@@ -862,17 +886,21 @@
     var spread = Math.max.apply(null, r.raw) - Math.min.apply(null, r.raw);
     var evenHigh = r.total >= 24 && spread <= 2;
     var flat = spread <= 1;
+    var topsShort = tops.map(function (i) { return AXES[i].short; }).join(" · ");
     $("chart-title").textContent = r.total <= 11
       ? "네 영역 모두 낮은 편이에요"
       : evenHigh ? "네 영역이 고르게 높아요"
+      : isTie ? "가장 높은 영역은 ‘" + topsShort + "’ " + (tops.length >= 3 ? "세 곳" : "두 곳") + "이에요"
       : flat ? "네 영역이 비슷하게 나타났어요"
       : "가장 높은 영역은 ‘" + AXES[peak].name + "’";
+    var topsHtml = tops.map(function (i) { return "<b>" + AXES[i].short + "</b> " + r.raw[i] + "/9"; }).join(" · ");
     $("peak-note").innerHTML = r.total <= 11
       ? "네 영역을 합쳐 <b>" + r.total + "점</b>입니다. 전반적으로 신호가 낮아, 지금의 생활 리듬을 유지하는 데 초점을 두면 좋습니다."
-      : (evenHigh || flat)
-        ? "네 영역을 합쳐 <b>" + r.total + "점</b>입니다. 어느 한 영역에 치우치지 않고 고르게 나타나, 원인을 하나로 좁히기보다 전반적인 소진 상태로 읽는 편이 좋습니다."
-        : "네 영역을 합쳐 <b>" + r.total + "점</b>입니다. " + AXES[peak].name + " 영역이 " + r.raw[peak] + "/9로 가장 높게 나타났어요. 가장 높은 영역부터 하나씩 조절해 보세요. 한 번에 모두 바꾸려 하지 않아도 됩니다.";
-
+      : isTie
+        ? "네 영역을 합쳐 <b>" + r.total + "점</b>입니다. " + topsHtml + " — " + (tops.length >= 3 ? "세 곳" : "두 곳") + "이 나란히 가장 높게 나타났어요. 함께 올라온 영역은 서로를 키우는 관계인 경우가 많아, 한쪽만 고치기보다 함께 걸리는 습관부터 바꿔 보세요."
+        : (evenHigh || flat)
+          ? "네 영역을 합쳐 <b>" + r.total + "점</b>입니다. 어느 한 영역에 치우치지 않고 고르게 나타나, 원인을 하나로 좁히기보다 전반적인 소진 상태로 읽는 편이 좋습니다."
+          : "네 영역을 합쳐 <b>" + r.total + "점</b>입니다. " + AXES[peak].name + " 영역이 " + r.raw[peak] + "/9로 가장 높게 나타났어요. 가장 높은 영역부터 하나씩 조절해 보세요. 한 번에 모두 바꾸려 하지 않아도 됩니다.";
     $("radar-host").innerHTML = radarSVG(r.raw);
 
     var axisHost = $("axis-list");
@@ -889,8 +917,14 @@
       axisHost.appendChild(item);
     });
 
-    $("interpret-title").textContent = "‘" + type.name + "’은 어떤 상태인가요";
-    $("interpret-desc").textContent = type.desc;
+    $("interpret-title").textContent = type.head || ("‘" + type.name + "’은 어떤 상태인가요");
+    var descHost = $("interpret-desc");
+    descHost.innerHTML = "";
+    String(type.desc).split(/\n{2,}/).forEach(function (para) {
+      var p = document.createElement("p");
+      p.textContent = para;
+      descHost.appendChild(p);
+    });
 
     var tips = $("tips");
     tips.innerHTML = "";
@@ -916,7 +950,7 @@
   /* ---------------- copy / image ---------------- */
   function resultText() {
     var r = lastResult;
-    var type = TYPES[r.key];
+    var type = typeOf(r);
     var lines = [
       "[AI 불안·번아웃 1분 자가점검 결과]",
       "유형: " + type.name + " (" + r.level.label + ")",
@@ -993,91 +1027,114 @@
 
   function buildCard() {
     var r = lastResult;
-    var type = TYPES[r.key];
-    var W = 1080, H = 1350;
-    var c = document.createElement("canvas");
-    c.width = W; c.height = H;
-    var g = c.getContext("2d");
-    var SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+    var type = typeOf(r);
+    var W = 1080;
+    var SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",Arial,sans-serif';
+    var cardLines = type.cardLines || [type.tips[0].t + " — " + type.tips[0].d];
 
-    g.fillStyle = "#F5F1E8";
-    g.fillRect(0, 0, W, H);
+    function draw(g, H) {
+      g.fillStyle = "#F5F1E8";
+      g.fillRect(0, 0, W, H);
 
-    g.fillStyle = "#FFFEFB";
-    roundRect(g, 48, 48, W - 96, H - 96, 44);
-    g.fill();
-    g.strokeStyle = "#E4DCCB";
-    g.lineWidth = 2;
-    roundRect(g, 48, 48, W - 96, H - 96, 44);
-    g.stroke();
+      g.fillStyle = "#FFFEFB";
+      roundRect(g, 48, 48, W - 96, H - 96, 44);
+      g.fill();
+      g.strokeStyle = "#E4DCCB";
+      g.lineWidth = 2;
+      roundRect(g, 48, 48, W - 96, H - 96, 44);
+      g.stroke();
 
-    g.fillStyle = "#4C6B57";
-    g.font = "700 24px " + SANS;
-    if ("letterSpacing" in g) g.letterSpacing = "3px";
-    g.fillText("AI 불안 · 번아웃 1분 자가점검", 108, 146);
-    if ("letterSpacing" in g) g.letterSpacing = "0px";
+      g.fillStyle = "#4C6B57";
+      g.font = "700 24px " + SANS;
+      if ("letterSpacing" in g) g.letterSpacing = "3px";
+      g.fillText("AI 불안 · 번아웃 1분 자가점검", 108, 146);
+      if ("letterSpacing" in g) g.letterSpacing = "0px";
 
-    g.fillStyle = "#1C2B2F";
-    g.font = "800 76px " + SANS;
-    g.fillText(type.name, 104, 254);
+      // 제목: 길면 글자를 줄이고, 그래도 넘치면 여러 줄로 감싼다
+      var size = 76;
+      g.font = "800 " + size + "px " + SANS;
+      while (size > 40 && g.measureText(type.name).width > 864) {
+        size -= 4;
+        g.font = "800 " + size + "px " + SANS;
+      }
+      g.fillStyle = "#1C2B2F";
+      var titleEnd = wrapText(g, type.name, 104, 254, 864, size * 1.28);
 
-    g.fillStyle = "#4C6B57";
-    g.font = "600 30px " + SANS;
-    wrapText(g, type.tagline, 108, 312, 860, 44);
+      g.fillStyle = "#4C6B57";
+      g.font = "600 30px " + SANS;
+      var tagEnd = wrapText(g, type.tagline, 108, titleEnd + 10, 860, 44);
 
-    g.fillStyle = "#1C2B2F";
-    g.font = "800 96px " + SANS;
-    var totalW = g.measureText(String(r.total)).width;
-    g.fillText(String(r.total), 104, 486);
-    g.fillStyle = "#68766F";
-    g.font = "600 30px " + SANS;
-    g.fillText("/ 36", 104 + totalW + 16, 486);
-    g.fillStyle = "#68766F";
-    g.font = "700 24px " + SANS;
-    g.fillText("최근 2주간의 불안 · 소진 신호", 110, 524);
-
-    var y = 588;
-    r.raw.forEach(function (v, i) {
-      g.fillStyle = "#3B4A4C";
-      g.font = "700 27px " + SANS;
-      g.fillText(AXES[i].name, 108, y);
+      var totalY = tagEnd + 128;
+      g.fillStyle = "#1C2B2F";
+      g.font = "800 96px " + SANS;
+      var totalW = g.measureText(String(r.total)).width;
+      g.fillText(String(r.total), 104, totalY);
       g.fillStyle = "#68766F";
-      g.font = "700 26px " + SANS;
-      var sc = v + " / 9";
-      g.fillText(sc, 972 - g.measureText(sc).width, y);
+      g.font = "600 30px " + SANS;
+      g.fillText("/ 36", 104 + totalW + 16, totalY);
+      g.font = "700 24px " + SANS;
+      g.fillText("최근 2주간의 불안 · 소진 신호", 110, totalY + 38);
 
-      g.fillStyle = "#ECE6D8";
-      roundRect(g, 108, y + 18, 864, 16, 8);
-      g.fill();
-      var w = Math.max(10, (v / 9) * 864);
-      g.fillStyle = ["#5C7C68", "#7C9885", "#9BB2A1", "#B0BFA9"][i];
-      roundRect(g, 108, y + 18, w, 16, 8);
-      g.fill();
-      y += 76;
-    });
+      var y = totalY + 102;
+      r.raw.forEach(function (v, i) {
+        g.fillStyle = "#3B4A4C";
+        g.font = "700 27px " + SANS;
+        g.fillText(AXES[i].name, 108, y);
+        g.fillStyle = "#68766F";
+        g.font = "700 26px " + SANS;
+        var sc = v + " / 9";
+        g.fillText(sc, 972 - g.measureText(sc).width, y);
 
-    g.strokeStyle = "#E4DCCB";
-    g.lineWidth = 2;
-    g.beginPath();
-    g.moveTo(108, y + 8);
-    g.lineTo(972, y + 8);
-    g.stroke();
+        g.fillStyle = "#ECE6D8";
+        roundRect(g, 108, y + 18, 864, 16, 8);
+        g.fill();
+        var w = Math.max(10, (v / 9) * 864);
+        g.fillStyle = ["#5C7C68", "#7C9885", "#9BB2A1", "#B0BFA9"][i];
+        roundRect(g, 108, y + 18, w, 16, 8);
+        g.fill();
+        y += 76;
+      });
 
-    g.fillStyle = "#3B4A4C";
-    g.font = "600 26px " + SANS;
-    var after = wrapText(g, type.tips[0].t + " — " + type.tips[0].d, 108, y + 60, 864, 40);
+      g.strokeStyle = "#E4DCCB";
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(108, y + 8);
+      g.lineTo(972, y + 8);
+      g.stroke();
 
-    g.fillStyle = "#68766F";
-    g.font = "500 23px " + SANS;
-    after = wrapText(g, "이 결과는 의학적 진단이 아닌 참고용 자가점검입니다. 불편함이 이어지면 전문가 상담을 권합니다.", 108, after + 32, 864, 36);
+      g.fillStyle = "#3B4A4C";
+      g.font = "600 26px " + SANS;
+      var after = y + 60;
+      cardLines.forEach(function (line, i) {
+        if (i) after += 10;
+        after = wrapText(g, (cardLines.length > 1 ? "· " : "") + line, 108, after, 864, 40);
+      });
 
-    g.fillStyle = "#1C2B2F";
-    g.font = "700 28px " + SANS;
-    g.fillText("옆집의사 홍씨, 정신건강의학과 전문의 홍석주", 108, 1200);
+      g.fillStyle = "#68766F";
+      g.font = "500 23px " + SANS;
+      after = wrapText(g, "이 결과는 의학적 진단이 아닌 참고용 자가점검입니다. 불편함이 이어지면 전문가 상담을 권합니다.", 108, after + 32, 864, 36);
 
-    g.fillStyle = "#68766F";
-    g.font = "500 22px " + SANS;
-    g.fillText("정신건강상담전화 1577-0199  ·  자살예방상담전화 109", 108, 1248);
+      var authorY = after + 78;
+      g.fillStyle = "#1C2B2F";
+      g.font = "700 28px " + SANS;
+      g.fillText("옆집의사 홍씨, 정신건강의학과 전문의 홍석주", 108, authorY);
+
+      g.fillStyle = "#68766F";
+      g.font = "500 22px " + SANS;
+      g.fillText("정신건강상담전화 1577-0199  ·  자살예방상담전화 109", 108, authorY + 48);
+
+      return authorY + 48;
+    }
+
+    // 측정용으로 한 번 그려 높이를 정한 뒤, 그 높이의 캔버스에 다시 그린다
+    var probe = document.createElement("canvas").getContext("2d");
+    var contentBottom = draw(probe, 1350);
+    var H = Math.max(1350, Math.round(contentBottom + 118));
+
+    var c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    draw(c.getContext("2d"), H);
     return c;
   }
 
