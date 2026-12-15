@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F1E8">
+<title>AI 시대, 내 마음은 안녕한가요? | AI 불안·번아웃 1분 자가점검</title>
+<meta name="description" content="AI 뉴스와 새 도구가 쏟아지는 요즘, 나의 마음 상태를 12문항으로 가볍게 살펴보는 1분 자가점검. 의학적 진단이 아닌 참고용 마음 건강 점검입니다.">
+<style>
+  :root{
+    --paper:#F5F1E8;
+    --paper-2:#EFEADF;
+    --card:#FFFEFB;
+    --card-2:#FBF8F1;
+    --ink:#1C2B2F;
+    --ink-2:#3B4A4C;
+    --muted:#68766F;
+    --line:#E4DCCB;
+    --line-2:#D8CFBB;
+    --sage:#4C6B57;
+    --sage-d:#33493C;
+    --sage-l:#8CA795;
+    --sage-t:#EAF0E8;
+    --navy:#22333D;
+    --navy-2:#2C4251;
+    --clay:#B4714E;
+    --radius:22px;
+    --shadow:0 1px 2px rgba(28,43,47,.04), 0 18px 40px -26px rgba(28,43,47,.45);
+    --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo","Batang","바탕",Georgia,"Times New Roman",serif;
+    /* 제목 서체: 기기별 렌더링 편차를 줄이려 고딕으로 두었습니다. 명조로 바꾸려면 var(--sans) -> var(--serif) */
+    --head-font:var(--sans);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.68;
+    letter-spacing:-0.011em;
+    background:
+      radial-gradient(120% 70% at 50% -12%, #F1EDE1 0%, rgba(241,237,225,0) 60%),
+      radial-gradient(90% 60% at 100% 100%, #EDF1E9 0%, rgba(237,241,233,0) 55%),
+      var(--paper);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  h1,h2,h3,h4,p,ul,ol{margin:0}
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header ---------- */
+  .site-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{width:34px;height:34px;flex:0 0 auto;border-radius:11px;background:var(--sage);display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(51,73,60,.8)}
+  .brand-mark svg{display:block}
+  .brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .brand-text b{font-size:13.5px;font-weight:700;letter-spacing:.01em}
+  .brand-text span{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .head-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--sage-d);background:rgba(76,107,87,.09);border:1px solid rgba(76,107,87,.18);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .head-badge i{width:6px;height:6px;border-radius:50%;background:var(--sage);display:block}
+
+  /* ---------- screens ---------- */
+  .screen[hidden]{display:none}
+  .screen{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .screen{animation:none}
+    html{scroll-behavior:auto}
+    *{transition-duration:.001ms !important;animation-duration:.001ms !important}
+  }
+
+  /* ---------- intro ---------- */
+  .intro-card{
+    max-width:720px;margin:18px auto 8px;background:var(--card);
+    border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);
+    padding:clamp(26px,6vw,52px) clamp(20px,5vw,48px) clamp(24px,5vw,40px);
+    position:relative;overflow:hidden;
+  }
+  .intro-card::after{
+    content:"";position:absolute;right:-90px;top:-110px;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(140,167,149,.28), rgba(140,167,149,0) 68%);
+    pointer-events:none;
+  }
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--sage);text-transform:uppercase}
+  .eyebrow::before{content:"";width:20px;height:1px;background:var(--sage-l)}
+  .intro-card h1{
+    font-family:var(--head-font);font-weight:800;letter-spacing:-0.045em;line-height:1.3;
+    font-size:clamp(27px,7.4vw,40px);margin:14px 0 0;color:var(--ink);
+  }
+  .intro-card h1 .sub{display:block;font-family:var(--sans);font-size:clamp(15px,3.8vw,18px);font-weight:600;letter-spacing:-0.02em;color:var(--sage-d);margin-top:12px}
+  .lead{margin-top:16px;color:var(--ink-2);font-size:15.5px;line-height:1.75;max-width:56ch}
+  .meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+  .chip b{font-weight:700;color:var(--sage-d)}
+  .notice{
+    display:flex;gap:11px;margin-top:22px;padding:14px 16px;border-radius:14px;
+    background:rgba(180,113,78,.06);border:1px solid rgba(180,113,78,.22);color:#6B4531;
+    font-size:12.8px;line-height:1.62;
+  }
+  .notice svg{flex:0 0 auto;margin-top:2px;opacity:.85}
+  .notice b{font-weight:800}
+  .axes-block{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line-2)}
+  .axes-title{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+  .axes-preview{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:9px}
+  .axes-preview li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;border-radius:13px;background:var(--card-2);border:1px solid var(--line)}
+  .axes-preview .n{font-size:11px;font-weight:700;color:var(--sage);letter-spacing:.08em;flex:0 0 auto;padding-top:2px}
+  .axes-preview .t{font-size:14px;font-weight:700;color:var(--ink)}
+  .axes-preview .d{display:block;font-size:12.8px;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:-0.01em}
+  .author-line{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);text-align:center;letter-spacing:-0.005em}
+  .author-line b{color:var(--ink-2);font-weight:700}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:54px;padding:15px 22px;border-radius:15px;border:1px solid transparent;
+    font-size:15.5px;font-weight:700;letter-spacing:-0.02em;text-decoration:none;cursor:pointer;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+  .btn-primary{background:var(--sage);color:#FBFCF9;box-shadow:0 12px 24px -14px rgba(51,73,60,.85)}
+  .btn-primary:hover{background:var(--sage-d)}
+  .btn-primary .arrow{transition:transform .2s}
+  .btn-primary:hover .arrow{transform:translateX(3px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+  .btn-ghost:hover{background:rgba(255,255,255,.6);border-color:var(--sage-l)}
+  .btn-quiet{background:var(--card-2);color:var(--ink-2);border-color:var(--line)}
+  .btn-quiet:hover{border-color:var(--sage-l);color:var(--ink)}
+  .btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+  .btn-block{width:100%;margin-top:26px}
+  .start-row{display:flex;flex-direction:column;gap:10px}
+  .micro{font-size:11.5px;color:var(--muted);text-align:center;letter-spacing:-0.005em}
+
+  /* ---------- quiz ---------- */
+  .quiz-card{
+    max-width:660px;margin:18px auto 8px;background:var(--card);border:1px solid var(--line);
+    border-radius:28px;box-shadow:var(--shadow);padding:clamp(20px,5vw,34px) clamp(18px,4.6vw,34px) clamp(20px,5vw,30px);
+  }
+  .quiz-top{position:sticky;top:0;z-index:3;background:linear-gradient(var(--card) 72%, rgba(255,254,251,0));padding-bottom:6px}
+  .progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin-bottom:9px}
+  .progress-row b{color:var(--sage-d);font-weight:800;font-variant-numeric:tabular-nums}
+  .bar{height:6px;border-radius:999px;background:#EAE4D6;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sage-l),var(--sage));transition:width .38s cubic-bezier(.2,.7,.3,1)}
+  .q-body{padding-top:22px}
+  .axis-tag{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--sage-d);background:var(--sage-t);border:1px solid rgba(76,107,87,.18);padding:6px 11px;border-radius:999px}
+  .axis-tag i{width:5px;height:5px;border-radius:50%;background:var(--sage);display:block}
+  .q-text{font-size:clamp(19px,4.9vw,23px);line-height:1.5;font-weight:700;letter-spacing:-0.032em;margin:15px 0 4px;min-height:2.9em}
+  .q-hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .options{display:grid;gap:9px;margin-top:18px}
+  .opt{
+    display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+    background:var(--card);border:1px solid var(--line);border-radius:15px;
+    padding:15px 15px;font-size:15px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);cursor:pointer;
+    transition:border-color .16s ease, background .16s ease, box-shadow .16s ease, transform .12s ease;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  .opt:hover{border-color:var(--sage-l);background:#FDFCF7}
+  .opt:active{transform:scale(.995)}
+  .opt:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+  .opt .dot{position:relative;width:21px;height:21px;border-radius:50%;border:1.5px solid #C9C2B1;flex:0 0 auto;display:grid;place-items:center;transition:border-color .16s}
+  .opt .dot::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--sage);transform:scale(0);transition:transform .16s ease}
+  .opt[aria-checked="true"]{border-color:var(--sage);background:var(--sage-t);box-shadow:inset 0 0 0 1px var(--sage)}
+  .opt[aria-checked="true"] .dot{border-color:var(--sage)}
+  .opt[aria-checked="true"] .dot::after{transform:scale(1)}
+  .opt .num{margin-left:auto;font-size:11.5px;color:#9AA69E;font-variant-numeric:tabular-nums;font-weight:600}
+  .quiz-nav{display:flex;gap:10px;margin-top:22px}
+  .quiz-nav .btn{flex:1;min-height:52px;font-size:15px}
+  .quiz-nav .btn-ghost{flex:0 0 34%}
+  .kbd-hint{display:none;text-align:center;font-size:11.5px;color:var(--muted);margin-top:12px}
+  @media (min-width:720px){.kbd-hint{display:block}}
+
+  /* ---------- result ---------- */
+  #screen-result{padding-top:8px;max-width:900px;margin:0 auto}
+  .result-hero{
+    background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    padding:clamp(24px,5vw,40px);position:relative;overflow:hidden;
+  }
+  .result-hero::after{
+    content:"";position:absolute;inset:auto -60px -120px auto;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle, rgba(140,167,149,.22), rgba(140,167,149,0) 70%);pointer-events:none;
+  }
+  .result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .level-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--sage-t);color:var(--sage-d);border:1px solid rgba(76,107,87,.2)}
+  .level-badge.mid{background:#F3EDE1;color:#8A6238;border-color:#E3D2B5}
+  .level-badge.high{background:#F6E9E2;color:#9A5334;border-color:#E7C9B9}
+  .type-name{font-family:var(--head-font);font-size:clamp(29px,8.2vw,40px);font-weight:800;letter-spacing:-0.045em;line-height:1.26;margin:14px 0 0}
+  .type-tagline{color:var(--sage-d);font-size:clamp(14.5px,3.8vw,16.5px);font-weight:600;line-height:1.6;margin-top:8px;max-width:34ch}
+  .score-block{margin-top:24px;padding-top:20px;border-top:1px dashed var(--line-2)}
+  .score-line{display:flex;align-items:flex-end;gap:8px}
+  .score-line .num{font-size:clamp(40px,11vw,54px);font-weight:800;line-height:.95;letter-spacing:-0.05em;font-variant-numeric:tabular-nums}
+  .score-line .max{font-size:14px;color:var(--muted);font-weight:600;padding-bottom:5px}
+  .score-line .label{margin-left:auto;font-size:12px;color:var(--muted);padding-bottom:6px;text-align:right;line-height:1.4}
+  .scorebar{height:8px;border-radius:999px;background:#ECE6D8;overflow:hidden;margin-top:14px}
+  .scorebar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sage-l),var(--sage));width:0;transition:width .8s cubic-bezier(.2,.7,.3,1)}
+  .scorebar-labels{display:flex;justify-content:space-between;font-size:10.5px;color:#9AA69E;margin-top:6px;letter-spacing:.02em}
+  .hero-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+  .hero-note b{color:var(--ink-2)}
+  @media (min-width:900px){
+    .result-hero{display:grid;grid-template-columns:minmax(0,1fr) 292px;column-gap:36px;align-items:start}
+    .result-top{grid-column:1/-1}
+    .type-name{grid-column:1}
+    .type-tagline{grid-column:1}
+    .score-block{grid-column:2;grid-row:2 / span 2;margin-top:16px;padding:0 0 0 26px;border-top:0;border-left:1px dashed var(--line-2)}
+    .hero-note{grid-column:1/-1;margin-top:20px;padding-top:14px;border-top:1px dashed var(--line-2)}
+  }
+
+  .cards{display:grid;gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 2px rgba(28,43,47,.03);padding:clamp(20px,4.6vw,30px)}
+  .card-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+  .card-title::before{content:"";width:18px;height:1px;background:var(--sage-l)}
+  .card h2{font-size:clamp(18px,4.4vw,21px);font-weight:800;letter-spacing:-0.035em;line-height:1.4;margin-top:10px}
+  .card h3{font-size:15px;font-weight:800;letter-spacing:-0.02em}
+
+  .chart-grid{display:grid;gap:18px;align-items:center}
+  @media (min-width:760px){.chart-grid{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:26px}}
+  .radar{width:100%;max-width:330px;margin:0 auto;display:block;overflow:visible}
+  .radar text{font-family:var(--sans);letter-spacing:-0.02em}
+  .radar .grid{fill:none;stroke:#E6DFCF;stroke-width:1}
+  .radar .axis{stroke:#E6DFCF;stroke-width:1}
+  .radar .label{fill:var(--ink-2);font-size:11.5px;font-weight:700}
+  .radar .label-muted{fill:#9AA69E;font-size:10px;font-weight:600}
+  .radar .shape{fill:rgba(76,107,87,.20);stroke:var(--sage);stroke-width:2;stroke-linejoin:round}
+  .radar .dot{fill:var(--card);stroke:var(--sage);stroke-width:2}
+  .radar-group{transform-box:view-box;transform-origin:180px 162px;animation:pop .7s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+
+  .axis-list{display:grid;gap:14px}
+  .axis-item{display:grid;gap:6px}
+  .axis-item .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .axis-item .nm{font-size:13.5px;font-weight:700;letter-spacing:-0.02em}
+  .axis-item .sc{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .axis-item .sc b{color:var(--ink);font-size:13.5px}
+  .axis-item .track{height:7px;border-radius:999px;background:#EDE7DA;overflow:hidden}
+  .axis-item .track i{display:block;height:100%;border-radius:999px;width:0;transition:width .9s cubic-bezier(.2,.7,.3,1)}
+  .axis-item .desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .axis-item:nth-child(1) .track i{background:#5C7C68}
+  .axis-item:nth-child(2) .track i{background:#7C9885}
+  .axis-item:nth-child(3) .track i{background:#9BB2A1}
+  .axis-item:nth-child(4) .track i{background:#B0BFA9}
+
+  .read-note{margin-top:16px;padding:13px 15px;border-radius:13px;background:var(--card-2);border:1px solid var(--line);font-size:12.2px;color:var(--muted);line-height:1.62}
+  .read-note b{color:var(--ink-2)}
+
+  .interpret p{font-size:14.8px;line-height:1.8;color:var(--ink-2);margin-top:12px}
+  .tips{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+  .tips li{display:flex;gap:13px;padding:15px 16px;border-radius:15px;background:var(--card-2);border:1px solid var(--line)}
+  .tips .idx{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--sage);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+  .tips .tt{display:block;font-size:14.3px;font-weight:800;letter-spacing:-0.02em}
+  .tips .td{display:block;font-size:13px;color:var(--ink-2);line-height:1.68;margin-top:4px}
+
+  .wellness-grid{display:grid;gap:12px;margin-top:16px}
+  @media (min-width:680px){.wellness-grid{grid-template-columns:1fr 1fr}}
+  .well{display:flex;gap:12px;padding:14px;border-radius:14px;background:var(--card-2);border:1px solid var(--line)}
+  .well .tag{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--sage-d);background:var(--sage-t);border:1px solid rgba(76,107,87,.16);border-radius:7px;padding:4px 7px;height:fit-content;margin-top:2px}
+  .well .tt{display:block;font-size:13.5px;font-weight:800;letter-spacing:-0.02em}
+  .well .td{display:block;font-size:12.6px;color:var(--muted);line-height:1.62;margin-top:3px}
+
+  .supp-head{display:flex;align-items:center;gap:10px;margin-top:26px}
+  .supp-head .ln{flex:1;height:1px;background:var(--line)}
+  .supp-head span{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+  .supp-grid{display:grid;gap:10px;margin-top:14px}
+  @media (min-width:680px){.supp-grid{grid-template-columns:1fr 1fr}}
+  .supp{padding:13px 14px;border-radius:13px;background:#FCFAF4;border:1px solid var(--line)}
+  .supp .nm{display:flex;align-items:baseline;gap:7px;font-size:13.2px;font-weight:800}
+  .supp .nm em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+  .supp .td{display:block;font-size:12.2px;color:var(--muted);line-height:1.6;margin-top:3px}
+  .supp-note{margin-top:14px;padding:13px 15px;border-radius:13px;border:1px solid #E3D2B5;background:#FBF6EC;font-size:12px;line-height:1.65;color:#6E5A3E}
+  .supp-note b{font-weight:800}
+
+  .help{border-radius:22px;border:1px solid rgba(76,107,87,.22);background:linear-gradient(180deg,#F0F4EE,#EAF0E8);padding:clamp(20px,4.4vw,26px)}
+  .help h2{font-size:16.5px;font-weight:800;letter-spacing:-0.03em}
+  .help p{font-size:13px;color:#4A5C51;line-height:1.65;margin-top:6px}
+  .help .lines{display:grid;gap:8px;margin-top:14px}
+  .help .line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 13px;border-radius:11px;background:rgba(255,255,255,.62);border:1px solid rgba(76,107,87,.14);font-size:12.5px;color:#41544A}
+  .help .line b{font-size:14px;font-weight:800;color:var(--sage-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .cta{background:linear-gradient(158deg,var(--navy) 0%,var(--navy-2) 100%);color:#F4F1E7;border:0;border-radius:26px;padding:clamp(24px,5vw,38px);position:relative;overflow:hidden}
+  .cta::after{content:"";position:absolute;right:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle, rgba(140,167,149,.28), rgba(140,167,149,0) 70%);pointer-events:none}
+  .cta .who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A9C0B2;font-weight:700}
+  .cta h2{font-family:var(--head-font);font-size:clamp(21px,5vw,27px);line-height:1.42;letter-spacing:-0.04em;font-weight:800;margin-top:10px;position:relative;z-index:1}
+  .cta .desc{font-size:13.5px;color:#C6D3CB;line-height:1.7;margin-top:8px;max-width:44ch}
+  .cta-links{display:grid;gap:9px;margin-top:20px;position:relative;z-index:1}
+  .cta-link{
+    display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:14px;text-decoration:none;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.17);color:#F6F3E9;
+    transition:background .18s,border-color .18s,transform .18s;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  .cta-link:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.34)}
+  .cta-link:active{transform:translateY(1px)}
+  .cta-link:focus-visible{outline:2px solid #E9E3D2;outline-offset:3px}
+  .cta-link .txt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+  .cta-link .txt b{font-size:14.5px;font-weight:700;letter-spacing:-0.02em}
+  .cta-link .txt span{font-size:11.5px;color:#A9C0B2;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cta-link .arw{margin-left:auto;flex:0 0 auto;opacity:.8}
+  .cta-brand{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#A9C0B2;position:relative;z-index:1}
+  .cta-brand b{color:#F4F1E7;font-weight:700}
+
+  .actions{display:grid;gap:9px;margin-top:16px}
+  @media (min-width:560px){.actions{grid-template-columns:1fr 1fr}}
+  .actions .btn{min-height:50px;font-size:14px}
+  .actions .full{grid-column:1/-1}
+  .tiny-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
+
+  /* ---------- footer ---------- */
+  .site-foot{max-width:720px;margin:34px auto 0;padding:0 4px 34px;text-align:center}
+  .foot-rule{height:1px;background:linear-gradient(90deg,transparent,var(--line-2),transparent);margin-bottom:18px}
+  .site-foot p{font-size:11.8px;color:#7C8880;line-height:1.75;max-width:56ch;margin:0 auto}
+  .site-foot p + p{margin-top:8px}
+  .site-foot .copy{margin-top:14px;font-size:11px;color:#9AA69E;letter-spacing:.02em}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    background:rgba(28,43,47,.94);color:#F6F3E9;font-size:13px;font-weight:600;
+    padding:12px 18px;border-radius:999px;box-shadow:0 16px 36px -18px rgba(0,0,0,.7);
+    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:50;max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:420px){
+    .wrap{padding:0 14px}
+    .intro-card{border-radius:24px}
+    .quiz-card{border-radius:22px}
+    .result-hero,.card,.cta,.help{border-radius:20px}
+    .opt{padding:14px 14px;font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F7F5EC" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 14c2.4-3.6 4.8-3.6 7.2 0s4.8 3.6 7.2 0"/>
+          <path d="M4 9c2.4-3.6 4.8-3.6 7.2 0s4.8 3.6 7.2 0"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <b>마음 자가점검</b>
+        <span>Mind Check</span>
+      </span>
+    </div>
+    <span class="head-badge"><i aria-hidden="true"></i>참고용 · 비의료</span>
+  </header>
+
+  <main id="main">
+    <!-- ============ INTRO ============ -->
+    <section id="screen-intro" class="screen" aria-labelledby="intro-title">
+      <div class="intro-card">
+        <p class="eyebrow">1분 자가점검 · 12문항</p>
+        <h1 id="intro-title">
+          AI 시대, 내 마음은<br>안녕한가요?
+          <span class="sub">— AI 불안·번아웃 1분 자가점검</span>
+        </h1>
+        <p class="lead">AI 뉴스와 새 도구가 매일 쏟아집니다. 뒤처질 것 같은 마음, 쉬어도 쉰 것 같지 않은 느낌, 사람보다 AI가 편해진 변화까지. 최근 2주 동안의 나를 떠올리며 12문항으로 가볍게 살펴보세요.</p>
+
+        <div class="meta-chips">
+          <span class="chip"><b>12</b>문항</span>
+          <span class="chip">약 <b>1</b>분</span>
+          <span class="chip">로그인·저장 없음</span>
+        </div>
+
+        <div class="notice" role="note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.2v.1"/></svg>
+          <p><b>이 점검은 의학적 진단이 아닙니다.</b> 참고용 마음 건강 자가점검으로, 결과만으로 어떤 질환도 판단할 수 없습니다. 점수와 관계없이 불편함이 2주 이상 이어지거나 일상이 힘들다면 전문가 상담을 권합니다.</p>
+        </div>
+
+        <div class="start-row">
+          <button type="button" class="btn btn-primary btn-block" id="start-btn">
+            자가점검 시작하기
+            <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="micro">정답은 없습니다. 최근 2주를 떠올리며 편하게 답해 주세요.</p>
+        </div>
+
+        <div class="axes-block">
+          <p class="axes-title">이런 네 영역을 살펴봐요</p>
+          <ul class="axes-preview">
+            <li><span class="n">01</span><span><span class="t">대체·커리어 초조</span><span class="d">내 일은 어떻게 될까, 대신하게 되는 건 아닐까</span></span></li>
+            <li><span class="n">02</span><span><span class="t">정보 과부하·FOMO</span><span class="d">놓치면 안 된다는 마음, 쉬어도 쉰 것 같지 않은 피로</span></span></li>
+            <li><span class="n">03</span><span><span class="t">로봇·AI 위협 두려움</span><span class="d">기술이 사람을 넘어설 것 같은 위협감</span></span></li>
+            <li><span class="n">04</span><span><span class="t">관계 고립·AI 과의존</span><span class="d">사람보다 AI에게 먼저 말하게 되는 변화</span></span></li>
+          </ul>
+          <p class="author-line">만든 사람 · <b>옆집의사 홍씨, 정신건강의학과 전문의 홍석주</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="screen-quiz" class="screen" aria-labelledby="q-text" hidden>
+      <div class="quiz-card">
+        <div class="quiz-top">
+          <div class="progress-row">
+            <span id="progress-label">문항 <b>1</b> / 12</span>
+            <span id="progress-axis">대체·커리어 초조</span>
+          </div>
+          <div class="bar" role="progressbar" aria-labelledby="progress-label" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" id="progress-bar">
+            <i id="progress-fill"></i>
+          </div>
+        </div>
+
+        <div class="q-body">
+          <span class="axis-tag" id="axis-tag"><i aria-hidden="true"></i><span>대체·커리어 초조</span></span>
+          <h2 class="q-text" id="q-text" tabindex="-1">질문</h2>
+          <p class="q-hint">최근 2주 동안의 나와 가장 가까운 것을 골라 주세요.</p>
+
+          <div class="options" id="options" role="radiogroup" aria-labelledby="q-text"></div>
+
+          <div class="quiz-nav">
+            <button type="button" class="btn btn-ghost" id="prev-btn">이전</button>
+            <button type="button" class="btn btn-primary" id="next-btn" disabled>다음</button>
+          </div>
+          <p class="kbd-hint">키보드 1~4로 선택, ← → 로 이동할 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="screen-result" class="screen" hidden aria-labelledby="type-name">
+      <div class="result-hero">
+        <div class="result-top">
+          <p class="eyebrow" id="result-date">자가점검 결과</p>
+          <span class="level-badge" id="level-badge">신호 낮음</span>
+        </div>
+        <h1 class="type-name" id="type-name" tabindex="-1">유형</h1>
+        <p class="type-tagline" id="type-tagline"></p>
+
+        <div class="score-block">
+          <div class="score-line">
+            <span class="num" id="total-score">0</span>
+            <span class="max">/ 36점</span>
+            <span class="label" id="score-label">12문항 총점</span>
+          </div>
+          <div class="scorebar" aria-hidden="true"><i id="score-fill"></i></div>
+          <div class="scorebar-labels"><span>0 · 편안함</span><span>36 · 신호 매우 높음</span></div>
+        </div>
+        <p class="hero-note"><b>이 결과는 의학적 진단이 아닙니다.</b> 지금의 마음 상태를 살펴보기 위한 참고 자료이며, 점수는 최근 2주간의 불안·소진 신호의 크기를 보여줍니다.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <p class="card-title">영역별 점수</p>
+          <h2 id="chart-title">네 영역의 균형</h2>
+          <div class="chart-grid">
+            <div id="radar-host"></div>
+            <div class="axis-list" id="axis-list"></div>
+          </div>
+          <p class="read-note" id="peak-note"></p>
+        </div>
+
+        <div class="card interpret">
+          <p class="card-title">전문의 시선</p>
+          <h2 id="interpret-title">이 유형은</h2>
+          <p id="interpret-desc"></p>
+          <ol class="tips" id="tips"></ol>
+        </div>
+
+        <div class="card">
+          <p class="card-title">생활 속 웰니스</p>
+          <h2>오늘부터 조금씩 조절해 볼 것</h2>
+          <div class="wellness-grid">
+            <div class="well"><span class="tag">수면</span><span><span class="tt">기상 시간을 먼저 고정하기</span><span class="td">잠드는 시간보다 일어나는 시간을 일정하게. 취침 1시간 전에는 화면과 업무 알림을 멀리해 보세요.</span></span></div>
+            <div class="well"><span class="tag">호흡</span><span><span class="tt">느린 호흡 5분</span><span class="td">들이쉬기 4초·내쉬기 6초를 5분간. 몸의 긴장이 먼저 내려가면 생각의 속도도 함께 느려집니다.</span></span></div>
+            <div class="well"><span class="tag">습관</span><span><span class="tt">카페인과 음주 조절</span><span class="td">오후 늦은 카페인은 잠을 얕게 만들고, 음주는 수면의 질을 떨어뜨려 다음 날 불안을 키웁니다.</span></span></div>
+            <div class="well"><span class="tag">연결</span><span><span class="tt">하루 한 번, 목소리로</span><span class="td">짧아도 좋습니다. 화면 너머가 아닌 목소리나 얼굴로 나누는 대화가 외로움을 줄이는 데 도움이 됩니다.</span></span></div>
+          </div>
+
+          <div class="supp-head"><span>비의료 웰니스 성분 참고</span><span class="ln" aria-hidden="true"></span></div>
+          <p class="tiny-note" style="text-align:left;margin-top:8px">일반적으로 논의되는 성분과 생활 정보입니다. 치료 효과를 뜻하지 않습니다.</p>
+          <div class="supp-grid">
+            <div class="supp"><p class="nm">마그네슘 <em>Magnesium</em></p><p class="td">긴장 완화와 수면 위생 관련해 흔히 언급되는 미네랄. 복용 중인 약에 따라 상호작용이 있을 수 있습니다.</p></div>
+            <div class="supp"><p class="nm">L-테아닌 <em>L-Theanine</em></p><p class="td">각성도를 크게 올리지 않으면서 긴장을 낮추는 쪽으로 연구된 아미노산. 효과는 개인차가 큽니다.</p></div>
+            <div class="supp"><p class="nm">오메가-3 <em>Omega-3</em></p><p class="td">식사로 챙기는 지방산. 기분과 관련한 연구가 있으나 결과는 일관되지 않습니다.</p></div>
+            <div class="supp"><p class="nm">비타민 D <em>Vitamin D</em></p><p class="td">햇빛 노출과 함께 언급되는 비타민. 결핍 여부는 검사로 확인하는 것이 정확합니다.</p></div>
+          </div>
+          <div class="supp-note"><b>중요 ·</b> 위 내용은 일반적인 웰니스 참고 정보로, 질환의 치료·처방·예방 목적이 아닙니다. 영양제가 불안·우울 증상을 치료한다고 볼 근거는 충분하지 않으며, 복용 전 반드시 의사·약사와 상담하고 현재 복용 중인 약과의 상호작용을 확인하세요.</div>
+        </div>
+
+        <div class="help">
+          <h2>혼자 감당하기 어렵다면</h2>
+          <p>이 점검은 지금의 상태를 알아차리는 데까지만 도와드립니다. 불안·불면·무기력이 2주 이상 이어지거나, 일·관계에 지장이 생긴다면 전문가와 함께 살펴보는 것이 좋습니다.</p>
+          <div class="lines">
+            <div class="line"><span>정신건강상담전화 (24시간)</span><b>1577-0199</b></div>
+            <div class="line"><span>자살예방상담전화 (24시간)</span><b>109</b></div>
+            <div class="line"><span>응급 상황</span><b>119</b></div>
+          </div>
+        </div>
+
+        <div class="cta">
+          <p class="who">옆집의사 홍씨, 정신건강의학과 전문의 홍석주</p>
+          <h2>AI 시대의 마음,<br>같은 주제로 더 이야기해요</h2>
+          <p class="desc">이 자가점검은 진료를 대신하지 않습니다. 결과를 들고 오시면 무엇을 먼저 볼지 함께 정리해 드립니다.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary full" id="copy-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg>
+            결과 텍스트 복사하기
+          </button>
+          <button type="button" class="btn btn-quiet" id="image-btn">결과 카드 이미지 저장</button>
+          <button type="button" class="btn btn-quiet" id="restart-btn">다시 테스트하기</button>
+          <button type="button" class="btn btn-quiet full" id="share-hint">이 점검 공유하기</button>
+        </div>
+        <p class="tiny-note">결과는 서버에 저장되지 않습니다. 이 화면을 닫으면 답변도 함께 사라집니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-rule" aria-hidden="true"></div>
+    <p>본 페이지는 의학적 진단·치료를 대신하지 않는 <b>참고용 마음 건강 자가점검</b>입니다. 어떤 진단이나 처방도 제공하지 않으며, 결과는 전문가 상담을 대체할 수 없습니다.</p>
+    <p>영양제·웰니스 정보는 일반적인 생활 참고용으로, 치료·처방·예방 목적이 아닙니다. 복용 전 의사·약사와 상담하세요.</p>
+    <p class="copy">© 2026 옆집의사 홍씨, 정신건강의학과 전문의 홍석주. All rights reserved.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">이 자가점검은 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  var AXES = [
+    { id: "career",    name: "대체·커리어 초조",     short: "커리어" },
+    { id: "overload",  name: "정보 과부하·FOMO",     short: "정보 과부하" },
+    { id: "robot",     name: "로봇·AI 위협 두려움",   short: "로봇·AI 위협" },
+    { id: "isolation", name: "관계 고립·AI 과의존",   short: "관계 고립" }
+  ];
+
+  var OPTIONS = [
+    { label: "전혀 그렇지 않다", v: 0 },
+    { label: "가끔 그렇다",      v: 1 },
+    { label: "자주 그렇다",      v: 2 },
+    { label: "거의 매일 그렇다", v: 3 }
+  ];
+
+  var QUESTIONS = [
+    { a: 0, q: "AI 뉴스를 보면 내 일자리가 사라질 것 같아 초조해진다." },
+    { a: 0, q: "내 업무 중 AI가 대신할 수 있는 부분을 떠올리면 마음이 급해진다." },
+    { a: 0, q: "동료나 후배가 AI를 잘 활용한다는 이야기를 들으면 뒤처진 느낌이 든다." },
+    { a: 1, q: "새 AI 툴을 못 따라가면 뒤처질 것 같아, 쉬어도 쉰 것 같지 않다." },
+    { a: 1, q: "새 모델이나 새 기능 소식을 하루에도 몇 번씩 확인하지 않으면 불안하다." },
+    { a: 1, q: "AI로 더 빠르게 일하는 사람들과 나를 자꾸 비교하게 된다." },
+    { a: 2, q: "휴머노이드 로봇이나 AI가 사람처럼 움직이는 시연 영상을 보면 섬뜩하거나 위협감이 든다." },
+    { a: 2, q: "AI가 인간의 통제를 벗어나 사회를 좌우하게 될 것 같아 불안해진다." },
+    { a: 2, q: "나보다 뛰어난 존재 앞에서 한없이 작아지고 무력해지는 느낌이 든다." },
+    { a: 3, q: "사람에게 털어놓기보다 AI에게 고민을 말하는 게 훨씬 편해졌다." },
+    { a: 3, q: "AI와 이야기한 뒤에 오히려 더 외롭거나 공허하게 느껴질 때가 있다." },
+    { a: 3, q: "가까운 사람에게 마음을 나누는 일이 예전보다 번거롭게 느껴진다." }
+  ];
+
+  var TYPES = {
+    stable: {
+      name: "안정형",
+      tagline: "지금의 변화를 비교적 담담하게 받아들이고 있어요.",
+      desc: "AI 변화에 대한 자극은 분명히 오고 있지만, 아직 일상의 리듬을 흔들 정도는 아닙니다. 불안이 올라오는 지점을 스스로 알아차리고 있고, 필요한 만큼만 정보를 받아들이는 힘이 있는 상태입니다. 지금의 균형을 유지하는 것 자체가 가장 좋은 대처입니다.",
+      tips: [
+        { t: "정보 소비에 시간표를 두기", d: "AI 소식은 하루 한 번, 정해진 15분에만 봅니다. 언제든 볼 수 있다는 사실만으로도 확인 욕구는 줄어듭니다." },
+        { t: "주 1회, 세 줄 기록", d: "이번 주에 AI 때문에 마음이 움직인 순간을 세 줄로 적어보세요. 막연한 불안은 글로 옮기면 다룰 수 있는 크기가 됩니다." },
+        { t: "먼저 물어보기", d: "동료나 후배가 어떻게 적응하는지 물어보세요. ‘나만 뒤처졌다’는 느낌은 대개 실제보다 큽니다." }
+      ]
+    },
+    overload: {
+      name: "기술 피로형",
+      tagline: "따라가야 한다는 압박이 쉬는 시간까지 밀고 들어오고 있어요.",
+      desc: "새로운 것을 계속 따라가야 한다는 부담이 가장 크게 나타났습니다. 문제는 정보의 양보다, 정보에서 떨어져 있을 때 드는 불안입니다. 이 상태가 길어지면 집중력과 수면이 먼저 흔들리므로, ‘덜 배워도 된다’는 경험을 일부러 만들어 보는 것이 도움이 됩니다.",
+      tips: [
+        { t: "‘따라잡기 목록’을 ‘버릴 목록’으로", d: "지금 하는 일에 실제로 쓰는 도구 두 개만 남기고, 나머지는 3개월 뒤에 다시 봅니다. 목록을 줄이는 것도 실력입니다." },
+        { t: "쉬는 시간에는 정보를 끊기", d: "점심시간과 취침 1시간 전에는 알림을 끄고 화면을 멀리하세요. 뇌는 비어 있는 시간에 배운 것을 정리합니다." },
+        { t: "일주일 멈춰보는 실험", d: "새 툴 학습을 일주일 미뤄보고, 생긴 여유가 업무 결과에 어떤 영향을 주는지 직접 확인해 보세요. 대부분 예상보다 손해가 적습니다." }
+      ]
+    },
+    career: {
+      name: "커리어 초조형",
+      tagline: "일의 미래에 대한 불확실성이 초조로 번지고 있어요.",
+      desc: "내 일자리와 역할이 어떻게 바뀔지에 대한 걱정이 가장 큰 영역입니다. 이 불안은 의지가 약해서 생기는 것이 아니라, 통제하기 어려운 변화를 마주할 때 자연스럽게 나타나는 반응입니다. 불안을 ‘막연한 위협’에서 ‘확인할 수 있는 목록’으로 바꾸는 것이 핵심입니다.",
+      tips: [
+        { t: "업무를 두 칸으로 나눠보기", d: "내 업무를 ‘AI가 잘하는 것’과 ‘사람이 더 잘하는 것’으로 나눠 적습니다. 판단·설명·관계·책임은 여전히 사람의 몫에 가깝습니다." },
+        { t: "‘대체’보다 ‘재배치’", d: "AI가 줄여준 시간을 무엇으로 옮길지 한 가지만 정해보세요. 상담, 회의 준비, 기록 정리처럼 관계와 판단이 필요한 일이 좋습니다." },
+        { t: "3개월 단위 작은 실험", d: "새 도구 하나를 골라 업무에 붙여보고 결과를 기록하세요. 통제감은 ‘해보고 확인했다’는 경험에서 돌아옵니다." }
+      ]
+    },
+    robot: {
+      name: "기술 위협·압도형",
+      tagline: "기술이 사람을 넘어설 것 같은 위협감이 가장 크게 올라와 있어요.",
+      desc: "로봇과 AI가 사람을 앞지르고 통제를 벗어날 수 있다는 두려움이 가장 크게 나타났습니다. 이 두려움은 대개 ‘내가 무엇을 할 수 있는가’보다 ‘나는 얼마나 작은가’에 초점이 갈 때 커집니다. 자극적인 시연 영상과 전망 기사가 이 느낌을 키우기 쉽고, 위협감이 클수록 판단이 굳고 피하는 쪽으로 움직이게 됩니다. 두려움의 대상을 막연한 ‘기술’이 아니라 확인할 수 있는 문장으로 좁히는 것이 출발점입니다.",
+      tips: [
+        { t: "무서운 것을 한 문장으로 쪼개기", d: "‘로봇이 무섭다’를 ‘내 일을 대신할까 봐’, ‘통제가 안 될까 봐’, ‘내가 쓸모없어 보일까 봐’처럼 나눠 적어보세요. 대상이 구체해지면 확인할 수 있는 질문으로 바뀝니다." },
+        { t: "영상 대신 직접 써보기", d: "시연 영상과 전망 기사는 위협을 키우는 쪽으로 편집됩니다. 관심 가는 도구 하나를 직접 써보고, 내 일상에서 실제로 무엇이 달라졌는지 확인해 보세요." },
+        { t: "압도감은 혼자 있을 때 커진다", d: "나를 잘 아는 사람과 이 주제로 이야기를 나누면 ‘나보다 뛰어난 존재’라는 잣대 자체가 흐려집니다. 나눌 사람이 없다면 전문가 상담도 같은 역할을 합니다." }
+      ]
+    },
+    isolation: {
+      name: "고립·번아웃 주의형",
+      tagline: "혼자 감당하는 시간이 길어지며 마음의 에너지가 소진되고 있어요.",
+      desc: "사람에게 말하기보다 AI에게 먼저 말하게 된 변화가 가장 크게 나타났습니다. AI와의 대화는 즉시성과 안전함이 있지만, 관계에서 오는 ‘나를 알아봐 주는 느낌’을 대신하지는 못합니다. 외로움이 길어지면 수면·식욕·의욕이 함께 내려가기 쉬우니, 회복의 초점은 관계의 온도를 되돌리는 데 두는 것이 좋습니다.",
+      tips: [
+        { t: "AI는 정리, 결정은 사람에게", d: "AI로 생각을 정리하는 건 좋은 습관입니다. 다만 중요한 결정은 믿을 수 있는 한 사람에게 한 번 더 말해보세요. 말하는 과정에서 답이 정리되는 경우가 많습니다." },
+        { t: "주 1회, 얼굴 보는 대화를 일정에 넣기", d: "30분이면 충분합니다. 관계는 횟수보다 ‘다음에도 있을 것’이라는 예측 가능성에서 힘을 얻습니다." },
+        { t: "버틴 기간이 길었다면 상담 검토", d: "수면·식욕·집중·무기력이 2주 이상 이어졌다면, 이 자가점검이 담지 못한 부분을 전문가와 함께 보는 것이 좋습니다." }
+      ]
+    }
+  };
+
+  var AXIS_DESC = {
+    career: [
+      "일의 미래에 대한 걱정이 아직은 크지 않은 편이에요.",
+      "일의 미래에 대한 걱정이 마음 한쪽을 차지하고 있어요.",
+      "일자리·역할 변화에 대한 초조가 일상에 자주 올라와요."
+    ],
+    overload: [
+      "새로운 것을 따라가야 한다는 압박은 비교적 낮아요.",
+      "따라가야 한다는 부담이 쉬는 시간에도 남아 있어요.",
+      "정보를 놓치면 안 된다는 압박이 수면·집중까지 침범해요."
+    ],
+    robot: [
+      "기술에 대한 위협감은 아직 일상의 선택을 흔들지 않아요.",
+      "기술이 사람을 앞지른다는 느낌이 때때로 올라와요.",
+      "기술 앞에서 작아지는 느낌이 자주, 오래 남아요."
+    ],
+    isolation: [
+      "사람과 AI 사이의 균형이 비교적 잘 잡혀 있어요.",
+      "사람보다 AI에게 먼저 말하는 시간이 늘고 있어요.",
+      "관계에서 멀어지고 AI에 기대는 흐름이 뚜렷해요."
+    ]
+  };
+
+  /* ---------------- state ---------------- */
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var index = 0;
+  var advanceTimer = null;
+  var lastResult = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = { intro: $("screen-intro"), quiz: $("screen-quiz"), result: $("screen-result") };
+
+  function showScreen(name) {
+    Object.keys(screens).forEach(function (k) {
+      screens[k].hidden = (k !== name);
+    });
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------------- quiz ---------------- */
+  function renderQuestion() {
+    var q = QUESTIONS[index];
+    var axis = AXES[q.a];
+
+    $("progress-label").innerHTML = "문항 <b>" + (index + 1) + "</b> / " + QUESTIONS.length;
+    $("progress-axis").textContent = axis.name;
+    $("progress-fill").style.width = Math.round(((index + 1) / QUESTIONS.length) * 100) + "%";
+    $("progress-bar").setAttribute("aria-valuenow", String(index + 1));
+    $("axis-tag").lastElementChild.textContent = axis.name;
+    $("q-text").textContent = q.q;
+
+    var host = $("options");
+    host.innerHTML = "";
+    OPTIONS.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", answers[index] === o.v ? "true" : "false");
+      b.dataset.value = String(o.v);
+      b.tabIndex = (answers[index] === o.v || (answers[index] === null && i === 0)) ? 0 : -1;
+      b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="lbl"></span><span class="num">' + o.v + "</span>";
+      b.querySelector(".lbl").textContent = o.label;
+      b.addEventListener("click", function () { choose(o.v); });
+      b.addEventListener("keydown", function (ev) {
+        var key = ev.key;
+        if (key === "ArrowDown" || key === "ArrowRight") { ev.preventDefault(); moveOption(b, 1); }
+        else if (key === "ArrowUp" || key === "ArrowLeft") { ev.preventDefault(); moveOption(b, -1); }
+      });
+      host.appendChild(b);
+    });
+
+    $("prev-btn").disabled = index === 0;
+    var next = $("next-btn");
+    next.disabled = answers[index] === null;
+    next.textContent = index === QUESTIONS.length - 1 ? "결과 보기" : "다음";
+  }
+
+  function moveOption(fromBtn, dir) {
+    var opts = Array.prototype.slice.call($("options").children);
+    var i = opts.indexOf(fromBtn);
+    var target = opts[(i + dir + opts.length) % opts.length];
+    target.focus();
+    target.tabIndex = 0;
+    opts.forEach(function (o) { if (o !== target) o.tabIndex = -1; });
+  }
+
+  function choose(value) {
+    answers[index] = value;
+    var opts = $("options").children;
+    for (var i = 0; i < opts.length; i++) {
+      var on = Number(opts[i].dataset.value) === value;
+      opts[i].setAttribute("aria-checked", on ? "true" : "false");
+      opts[i].tabIndex = on ? 0 : -1;
+    }
+    $("next-btn").disabled = false;
+
+    clearTimeout(advanceTimer);
+    if (index < QUESTIONS.length - 1) {
+      var at = index;
+      advanceTimer = setTimeout(function () {
+        if (index === at && answers[at] !== null) next();
+      }, 250);
+    }
+  }
+
+  function next() {
+    clearTimeout(advanceTimer);
+    if (answers[index] === null) { toast("답을 하나 선택해 주세요."); return; }
+    if (index < QUESTIONS.length - 1) {
+      index += 1;
+      renderQuestion();
+      $("q-text").focus({ preventScroll: true });
+    } else {
+      finish();
+    }
+  }
+
+  function prev() {
+    clearTimeout(advanceTimer);
+    if (index === 0) return;
+    index -= 1;
+    renderQuestion();
+    $("q-text").focus({ preventScroll: true });
+  }
+
+  /* ---------------- scoring ---------------- */
+  function compute() {
+    var raw = [0, 0, 0, 0];
+    QUESTIONS.forEach(function (q, i) { raw[q.a] += (answers[i] || 0); });
+    var total = raw[0] + raw[1] + raw[2] + raw[3];
+    return { raw: raw, total: total, key: judge(raw, total), level: levelOf(total) };
+  }
+
+  /* 판정 순서: 안정 → 네 축 고르게 높음 → 최고 축
+     동점 우선순위: ④ 관계 고립 → ③ 로봇·AI → ② 정보 과부하 → ① 커리어 */
+  function judge(raw, total) {
+    if (total <= 11) return "stable";
+    var max = Math.max.apply(null, raw);
+    var min = Math.min.apply(null, raw);
+    if (total >= 24 && (max - min) <= 2) return "isolation";
+    if (max === raw[3]) return "isolation";
+    if (max === raw[2]) return "robot";
+    if (max === raw[1]) return "overload";
+    return "career";
+  }
+
+  function levelOf(total) {
+    if (total <= 11) return { key: "low", label: "신호 낮음" };
+    if (total <= 23) return { key: "mid", label: "신호 중간" };
+    return { key: "high", label: "신호 높음" };
+  }
+
+  function axisLevel(score) {
+    if (score <= 3) return 0;
+    if (score <= 6) return 1;
+    return 2;
+  }
+
+  /* ---------------- radar ---------------- */
+  function radarSVG(raw) {
+    var W = 360, H = 322, cx = 180, cy = 162, R = 88;
+    var angles = [-90, 0, 90, 180].map(function (d) { return (d * Math.PI) / 180; });
+    function point(i, r) {
+      return [cx + Math.cos(angles[i]) * r, cy + Math.sin(angles[i]) * r];
+    }
+    function poly(r) {
+      return [0, 1, 2, 3].map(function (i) {
+        var p = point(i, r);
+        return p[0].toFixed(1) + "," + p[1].toFixed(1);
+      }).join(" ");
+    }
+
+    var s = '<svg class="radar" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="네 영역 점수 레이더 차트">';
+    [R / 3, (R * 2) / 3, R].forEach(function (r) {
+      s += '<polygon class="grid" points="' + poly(r) + '"/>';
+    });
+    [0, 1, 2, 3].forEach(function (i) {
+      var p = point(i, R);
+      s += '<line class="axis" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>';
+    });
+
+    var dataPts = raw.map(function (v, i) {
+      var r = Math.max(7, (v / 9) * R);
+      return point(i, r);
+    });
+    s += '<g class="radar-group">';
+    s += '<polygon class="shape" points="' + dataPts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '"/>';
+    dataPts.forEach(function (p) {
+      s += '<circle class="dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4"/>';
+    });
+    s += "</g>";
+
+    var LABEL = [
+      { n: "커리어", s: "대체 불안", anchor: "middle", dx: 0, dy: -24 },
+      { n: "정보 과부하", s: "FOMO", anchor: "start", dx: 12, dy: -2 },
+      { n: "로봇·AI 위협", s: "기술 압도", anchor: "middle", dx: 0, dy: 26 },
+      { n: "관계 고립", s: "AI 과의존", anchor: "end", dx: -12, dy: -2 }
+    ];
+    LABEL.forEach(function (L, i) {
+      var lp = point(i, R);
+      var lx = (lp[0] + L.dx).toFixed(1);
+      var ly = lp[1] + L.dy;
+      s += '<text class="label" x="' + lx + '" y="' + ly.toFixed(1) + '" text-anchor="' + L.anchor + '">' + L.n + "</text>";
+      s += '<text class="label-muted" x="' + lx + '" y="' + (ly + 14).toFixed(1) + '" text-anchor="' + L.anchor + '">' + L.s + "</text>";
+    });
+    s += "</svg>";
+    return s;
+  }
+
+  /* ---------------- result ---------------- */
+  function finish() {
+    var r = compute();
+    lastResult = r;
+    renderResult(r);
+    showScreen("result");
+    $("type-name").focus({ preventScroll: true });
+  }
+
+  function renderResult(r) {
+    var type = TYPES[r.key];
+    var now = new Date();
+    $("result-date").textContent = "자가점검 결과 · " + now.getFullYear() + "." +
+      String(now.getMonth() + 1).padStart(2, "0") + "." + String(now.getDate()).padStart(2, "0");
+
+    var badge = $("level-badge");
+    badge.textContent = r.level.label;
+    badge.className = "level-badge" + (r.level.key === "mid" ? " mid" : r.level.key === "high" ? " high" : "");
+
+    $("type-name").textContent = type.name;
+    $("type-tagline").textContent = type.tagline;
+    $("total-score").textContent = String(r.total);
+    $("score-label").textContent = r.total <= 11 ? "낮은 편" : r.total <= 23 ? "중간 정도" : "높은 편";
+
+    var peak = r.raw.indexOf(Math.max.apply(null, r.raw));
+    var spread = Math.max.apply(null, r.raw) - Math.min.apply(null, r.raw);
+    var evenHigh = r.total >= 24 && spread <= 2;
+    var flat = spread <= 1;
+    $("chart-title").textContent = r.total <= 11
+      ? "네 영역 모두 낮은 편이에요"
+      : evenHigh ? "네 영역이 고르게 높아요"
+      : flat ? "네 영역이 비슷하게 나타났어요"
+      : "가장 높은 영역은 ‘" + AXES[peak].name + "’";
+    $("peak-note").innerHTML = r.total <= 11
+      ? "네 영역을 합쳐 <b>" + r.total + "점</b>입니다. 전반적으로 신호가 낮아, 지금의 생활 리듬을 유지하는 데 초점을 두면 좋습니다."
+      : (evenHigh || flat)
+        ? "네 영역을 합쳐 <b>" + r.total + "점</b>입니다. 어느 한 영역에 치우치지 않고 고르게 나타나, 원인을 하나로 좁히기보다 전반적인 소진 상태로 읽는 편이 좋습니다."
+        : "네 영역을 합쳐 <b>" + r.total + "점</b>입니다. " + AXES[peak].name + " 영역이 " + r.raw[peak] + "/9로 가장 높게 나타났어요. 가장 높은 영역부터 하나씩 조절해 보세요. 한 번에 모두 바꾸려 하지 않아도 됩니다.";
+
+    $("radar-host").innerHTML = radarSVG(r.raw);
+
+    var axisHost = $("axis-list");
+    axisHost.innerHTML = "";
+    r.raw.forEach(function (v, i) {
+      var item = document.createElement("div");
+      item.className = "axis-item";
+      item.innerHTML =
+        '<div class="row"><span class="nm"></span><span class="sc"><b>' + v + "</b> / 9</span></div>" +
+        '<div class="track"><i style="width:0"></i></div>' +
+        '<p class="desc"></p>';
+      item.querySelector(".nm").textContent = AXES[i].name;
+      item.querySelector(".desc").textContent = AXIS_DESC[AXES[i].id][axisLevel(v)];
+      axisHost.appendChild(item);
+    });
+
+    $("interpret-title").textContent = "‘" + type.name + "’은 어떤 상태인가요";
+    $("interpret-desc").textContent = type.desc;
+
+    var tips = $("tips");
+    tips.innerHTML = "";
+    type.tips.forEach(function (t, i) {
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="idx">' + (i + 1) + '</span><span><span class="tt"></span><span class="td"></span></span>';
+      li.querySelector(".tt").textContent = t.t;
+      li.querySelector(".td").textContent = t.d;
+      tips.appendChild(li);
+    });
+
+    // animate bars after paint
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        $("score-fill").style.width = Math.round((r.total / 36) * 100) + "%";
+        Array.prototype.forEach.call(axisHost.children, function (el, i) {
+          el.querySelector(".track i").style.width = Math.round((r.raw[i] / 9) * 100) + "%";
+        });
+      });
+    });
+  }
+
+  /* ---------------- copy / image ---------------- */
+  function resultText() {
+    var r = lastResult;
+    var type = TYPES[r.key];
+    var lines = [
+      "[AI 불안·번아웃 1분 자가점검 결과]",
+      "유형: " + type.name + " (" + r.level.label + ")",
+      "총점: " + r.total + " / 36",
+      "",
+      "· 대체·커리어 초조: " + r.raw[0] + "/9",
+      "· 정보 과부하·FOMO: " + r.raw[1] + "/9",
+      "· 로봇·AI 위협 두려움: " + r.raw[2] + "/9",
+      "· 관계 고립·AI 과의존: " + r.raw[3] + "/9",
+      "",
+      type.tagline,
+      "",
+      "이 결과는 의학적 진단이 아닌 참고용 자가점검입니다.",
+      "옆집의사 홍씨, 정신건강의학과 전문의 홍석주"
+    ];
+    return lines.join("\n");
+  }
+
+  function copyResult() {
+    if (!lastResult) return;
+    var text = resultText();
+    function done() { toast("결과를 복사했어요. 붙여넣기 해보세요."); }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else toast("복사가 차단되었어요. 결과 카드를 이미지로 저장해 주세요.");
+      } catch (e) {
+        toast("복사가 차단되었어요. 결과 카드를 이미지로 저장해 주세요.");
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function wrapText(g, text, x, y, maxW, lineH) {
+    var words = String(text).split(" ");
+    var line = "";
+    var yy = y;
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + " " + words[i] : words[i];
+      if (g.measureText(test).width > maxW && line) {
+        g.fillText(line, x, yy);
+        line = words[i];
+        yy += lineH;
+      } else {
+        line = test;
+      }
+    }
+    if (line) { g.fillText(line, x, yy); yy += lineH; }
+    return yy;
+  }
+
+  function buildCard() {
+    var r = lastResult;
+    var type = TYPES[r.key];
+    var W = 1080, H = 1350;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    var SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+    g.fillStyle = "#F5F1E8";
+    g.fillRect(0, 0, W, H);
+
+    g.fillStyle = "#FFFEFB";
+    roundRect(g, 48, 48, W - 96, H - 96, 44);
+    g.fill();
+    g.strokeStyle = "#E4DCCB";
+    g.lineWidth = 2;
+    roundRect(g, 48, 48, W - 96, H - 96, 44);
+    g.stroke();
+
+    g.fillStyle = "#4C6B57";
+    g.font = "700 24px " + SANS;
+    if ("letterSpacing" in g) g.letterSpacing = "3px";
+    g.fillText("AI 불안 · 번아웃 1분 자가점검", 108, 146);
+    if ("letterSpacing" in g) g.letterSpacing = "0px";
+
+    g.fillStyle = "#1C2B2F";
+    g.font = "800 76px " + SANS;
+    g.fillText(type.name, 104, 254);
+
+    g.fillStyle = "#4C6B57";
+    g.font = "600 30px " + SANS;
+    wrapText(g, type.tagline, 108, 312, 860, 44);
+
+    g.fillStyle = "#1C2B2F";
+    g.font = "800 96px " + SANS;
+    var totalW = g.measureText(String(r.total)).width;
+    g.fillText(String(r.total), 104, 486);
+    g.fillStyle = "#68766F";
+    g.font = "600 30px " + SANS;
+    g.fillText("/ 36", 104 + totalW + 16, 486);
+    g.fillStyle = "#68766F";
+    g.font = "700 24px " + SANS;
+    g.fillText("최근 2주간의 불안 · 소진 신호", 110, 524);
+
+    var y = 588;
+    r.raw.forEach(function (v, i) {
+      g.fillStyle = "#3B4A4C";
+      g.font = "700 27px " + SANS;
+      g.fillText(AXES[i].name, 108, y);
+      g.fillStyle = "#68766F";
+      g.font = "700 26px " + SANS;
+      var sc = v + " / 9";
+      g.fillText(sc, 972 - g.measureText(sc).width, y);
+
+      g.fillStyle = "#ECE6D8";
+      roundRect(g, 108, y + 18, 864, 16, 8);
+      g.fill();
+      var w = Math.max(10, (v / 9) * 864);
+      g.fillStyle = ["#5C7C68", "#7C9885", "#9BB2A1", "#B0BFA9"][i];
+      roundRect(g, 108, y + 18, w, 16, 8);
+      g.fill();
+      y += 76;
+    });
+
+    g.strokeStyle = "#E4DCCB";
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(108, y + 8);
+    g.lineTo(972, y + 8);
+    g.stroke();
+
+    g.fillStyle = "#3B4A4C";
+    g.font = "600 26px " + SANS;
+    var after = wrapText(g, type.tips[0].t + " — " + type.tips[0].d, 108, y + 60, 864, 40);
+
+    g.fillStyle = "#68766F";
+    g.font = "500 23px " + SANS;
+    after = wrapText(g, "이 결과는 의학적 진단이 아닌 참고용 자가점검입니다. 불편함이 이어지면 전문가 상담을 권합니다.", 108, after + 32, 864, 36);
+
+    g.fillStyle = "#1C2B2F";
+    g.font = "700 28px " + SANS;
+    g.fillText("옆집의사 홍씨, 정신건강의학과 전문의 홍석주", 108, 1200);
+
+    g.fillStyle = "#68766F";
+    g.font = "500 22px " + SANS;
+    g.fillText("정신건강상담전화 1577-0199  ·  자살예방상담전화 109", 108, 1248);
+    return c;
+  }
+
+  function saveImage() {
+    if (!lastResult) return;
+    try {
+      var c = buildCard();
+      var name = "ai-mind-check-" + new Date().toISOString().slice(0, 10) + ".png";
+      c.toBlob(function (blob) {
+        if (!blob) { toast("이미지를 만들지 못했어요."); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        toast("결과 카드를 저장했어요.");
+      }, "image/png");
+    } catch (e) {
+      toast("이 브라우저에서는 이미지 저장이 어려워요. 결과 텍스트를 복사해 주세요.");
+    }
+  }
+
+  /* ---------------- wiring ---------------- */
+  $("start-btn").addEventListener("click", function () {
+    index = 0;
+    renderQuestion();
+    showScreen("quiz");
+    $("q-text").focus({ preventScroll: true });
+  });
+
+  $("next-btn").addEventListener("click", next);
+  $("prev-btn").addEventListener("click", prev);
+  $("copy-btn").addEventListener("click", copyResult);
+  $("image-btn").addEventListener("click", saveImage);
+
+  $("restart-btn").addEventListener("click", function () {
+    answers = new Array(QUESTIONS.length).fill(null);
+    index = 0;
+    lastResult = null;
+    showScreen("intro");
+    $("start-btn").focus({ preventScroll: true });
+  });
+
+  $("share-hint").addEventListener("click", function () {
+    var url = location.href;
+    function done() { toast("페이지 주소를 복사했어요."); }
+    if (navigator.share) {
+      navigator.share({ title: "AI 시대, 내 마음은 안녕한가요?", text: "AI 불안·번아웃 1분 자가점검", url: url }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, done);
+    } else {
+      toast("주소창의 주소를 복사해 공유해 주세요.");
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (!screens.quiz.hidden) {
+      if (ev.key >= "1" && ev.key <= "4") {
+        var v = Number(ev.key) - 1;
+        choose(v);
+      } else if (ev.key === "Enter") {
+        var active = document.activeElement;
+        if (active && (active.tagName === "BUTTON" || active.tagName === "A")) return;
+        next();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
